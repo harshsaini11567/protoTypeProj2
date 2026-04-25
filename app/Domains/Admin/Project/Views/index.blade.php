@@ -6,6 +6,17 @@
 <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.0/css/responsive.dataTables.min.css">
 
 <link href="{{ asset('admin-assets/vendor/select2/css/select2.min.css') }}" rel="stylesheet" type="text/css" />
+<style>
+input[type="date"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    display: block;
+    cursor: pointer;
+}
+ </style>   
 @endsection
 
 @section('main-content')

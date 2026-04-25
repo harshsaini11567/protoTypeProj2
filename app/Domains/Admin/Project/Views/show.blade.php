@@ -3,9 +3,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h4 class="modal-title">
-                    View Project
-                </h4>
+                <h4 class="modal-title">View Project</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
@@ -15,47 +13,104 @@
                         <table class="table table-striped">
                             <tbody>
 
-                                {{-- Project Name --}}
+                                {{-- TITLE --}}
                                 <tr>
-                                    <th style="width:150px;">Project Name</th>
-                                    <td>{{ $project->name ?? 'N/A' }}</td>
+                                    <th>Project Title</th>
+                                    <td>{{ $project->title ?? 'N/A' }}</td>
                                 </tr>
 
-                                {{-- Description --}}
+                                {{-- CLIENT --}}
+                                <tr>
+                                    <th>Client</th>
+                                    <td>{{ $project->client ?? 'N/A' }}</td>
+                                </tr>
+
+                                {{-- TYPE --}}
+                                <tr>
+                                    <th>Type</th>
+                                    <td>
+                                        @if($project->type == 'web')
+                                            Web App
+                                        @elseif($project->type == 'mobile')
+                                            Mobile App
+                                        @elseif($project->type == 'both')
+                                            Web + Mobile
+                                        @else
+                                            N/A
+                                        @endif
+                                    </td>
+                                </tr>
+
+                                {{-- TECH STACK --}}
+                                <tr>
+                                    <th>Tech Stack</th>
+                                    <td>
+                                        @if(!empty($project->tech_stack))
+                                            @foreach((array) $project->tech_stack as $tech)
+                                                <span class="badge bg-secondary me-1">{{ $tech }}</span>
+                                            @endforeach
+                                        @else
+                                            N/A
+                                        @endif
+                                    </td>
+                                </tr>
+
+                                {{-- PRE SALES --}}
+                                <tr>
+                                    <th>Pre Sales Person</th>
+                                    <td>{{ $project->preSalesPerson->name ?? 'N/A' }}</td>
+                                </tr>
+
+                                {{-- POST SALES --}}
+                                <tr>
+                                    <th>Post Sales Person</th>
+                                    <td>{{ $project->postSalesPerson->name ?? 'N/A' }}</td>
+                                </tr>
+
+                                {{-- DURATION --}}
+                                <tr>
+                                    <th>Duration</th>
+                                    <td>
+                                        {{ $project->duration_value ?? '0' }}
+                                        {{ ucfirst($project->duration_type ?? '') }}
+                                    </td>
+                                </tr>
+
+                                {{-- AWARD DATE --}}
+                                <tr>
+                                    <th>Award Date</th>
+                                    <td>{{ $project->award_date ?? 'N/A' }}</td>
+                                </tr>
+
+                                {{-- DELIVERY DATE --}}
+                                <tr>
+                                    <th>Estimated Delivery Date</th>
+                                    <td>{{ $project->estimated_delivery_date ?? 'N/A' }}</td>
+                                </tr>
+
+                                {{-- DESCRIPTION --}}
                                 <tr>
                                     <th>Description</th>
                                     <td>{{ $project->description ?? 'N/A' }}</td>
                                 </tr>
 
-                                {{-- Status --}}
-                                <tr>
-                                    <th>Status</th>
-                                    <td>
-                                        <span class="badge {{ $project->status == 1 ? 'bg-success' : 'bg-danger' }}">
-                                            {{ $project->status == 1 ? 'Active' : 'Inactive' }}
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                {{-- Created At --}}
+                                {{-- CREATED AT --}}
                                 <tr>
                                     <th>Created At</th>
                                     <td>
-                                        {{ $project->created_at 
-                                            ? $project->created_at->format(config('constant.date_format.date_time')) 
-                                            : 'N/A' 
-                                        }}
+                                        {{ $project->created_at
+                                            ? $project->created_at->format(config('constant.date_format.date_time'))
+                                            : 'N/A' }}
                                     </td>
                                 </tr>
 
-                                {{-- Updated At --}}
+                                {{-- UPDATED AT --}}
                                 <tr>
                                     <th>Updated At</th>
                                     <td>
-                                        {{ $project->updated_at 
-                                            ? $project->updated_at->format(config('constant.date_format.date_time')) 
-                                            : 'N/A' 
-                                        }}
+                                        {{ $project->updated_at
+                                            ? $project->updated_at->format(config('constant.date_format.date_time'))
+                                            : 'N/A' }}
                                     </td>
                                 </tr>
 

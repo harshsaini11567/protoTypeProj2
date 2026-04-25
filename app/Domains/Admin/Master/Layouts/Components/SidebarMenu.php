@@ -60,13 +60,13 @@ class SidebarMenu extends Component
             //     'active' => request()->routeIs('venue-types.*'),
             //     'permission' => 'venue_type_access',
             // ],
-            // [
-            //     'title' => trans('cruds.menus.category'),
-            //     'icon' => 'ri-stack-line', 
-            //     'route' => 'categories.index',
-            //     'active' => request()->routeIs('categories.*'),
-            //     'permission' => 'category_access',
-            // ],
+            [
+                'title' => trans('cruds.menus.category'),
+                'icon' => 'ri-stack-line', 
+                'route' => 'categories.index',
+                'active' => request()->routeIs('categories.*'),
+                'permission' => 'category_access',
+            ],
             // [
             //     'title' => trans('cruds.menus.event_location'),
             //     'icon' => 'ri-map-pin-line', 

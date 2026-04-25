@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
@@ -26,11 +27,21 @@ class CategoryController extends Controller
 
     public function create(Request $request)
     {
-        abort_if(Gate::denies('category_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
+        abort_if(Gate::denies('category_create'), 403);
 
         try {
-            $viewHTML = view('Category::category.create')->render();
-            return response()->json(['success' => true, 'htmlView' => $viewHTML]);
+
+            $parentCategories = Category::whereNull('parent_id')
+                ->orderBy('name')
+                ->get();
+
+            $viewHTML = view('Category::category.create', compact('parentCategories'))->render();
+
+            return response()->json([
+                'success' => true,
+                'htmlView' => $viewHTML
+            ]);
+
         } catch (\Throwable $th) {
             return response()->json(['success' => false, 'error' => $th->getMessage()], 400);
         }
@@ -38,23 +49,26 @@ class CategoryController extends Controller
 
     public function store(StoreRequest $request)
     {
-        abort_if(Gate::denies('category_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         DB::beginTransaction();
         try {
-            $inputs = $request->only(['name']);
-            $inputs['created_by'] = auth('web')->id();
 
-            $category = Category::create($inputs);
+            Category::create([
+                'uuid' => Str::uuid(),
+                'name' => $request->name,
+                'parent_id' => $request->parent_id ?? null,
+                'created_by' => auth()->id(),
+            ]);
 
             DB::commit();
+
             return response()->json([
                 'success' => true,
-                'message' => trans('messages.crud.add_record'),
-            ], 200);
+                'message' => 'Category created successfully'
+            ]);
 
-        } catch (\Throwable $th) {
+        } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['success' => false, 'error' => $th->getMessage()], 400);
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 400);
         }
     }
 
@@ -76,11 +90,24 @@ class CategoryController extends Controller
 
     public function edit(Request $request, $id)
     {
-        abort_if(Gate::denies('category_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
+        abort_if(Gate::denies('category_edit'), 403);
+
         try {
+
             $category = Category::where('uuid', $id)->firstOrFail();
-            $viewHTML = view('Category::category.edit', compact('category'))->render();
-            return response()->json(['success' => true, 'htmlView' => $viewHTML]);
+
+            $parentCategories = Category::whereNull('parent_id')
+                ->where('id', '!=', $category->id)
+                ->orderBy('name')
+                ->get();
+
+            $viewHTML = view('Category::category.edit', compact('category', 'parentCategories'))->render();
+
+            return response()->json([
+                'success' => true,
+                'htmlView' => $viewHTML
+            ]);
+
         } catch (\Throwable $th) {
             return response()->json(['success' => false, 'error' => $th->getMessage()], 400);
         }
@@ -88,23 +115,27 @@ class CategoryController extends Controller
 
     public function update(UpdateRequest $request, $id)
     {
-        abort_if(Gate::denies('category_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         DB::beginTransaction();
         try {
+
             $category = Category::where('uuid', $id)->firstOrFail();
+
             $category->update([
                 'name' => $request->name,
-                'updated_by' => auth('web')->id(),
+                'parent_id' => $request->parent_id ?? null,
+                'updated_by' => auth()->id(),
             ]);
 
             DB::commit();
+
             return response()->json([
                 'success' => true,
-                'message' => trans('messages.crud.update_record'),
-            ], 200);
-        } catch (\Throwable $th) {
+                'message' => 'Category updated successfully'
+            ]);
+
+        } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['success' => false, 'error' => $th->getMessage()], 400);
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 400);
         }
     }
 
@@ -117,17 +148,17 @@ class CategoryController extends Controller
             try {
                 $category = Category::where('uuid', $id)->firstOrFail();
 
-                if($category->events()->count() > 0){
-                    return response()->json(['success' => false, 'error' => trans('messages.event_category.has_event_error')], 400);
-                }
+                // if($category->events()->count() > 0){
+                //     return response()->json(['success' => false, 'error' => trans('messages.event_category.has_event_error')], 400);
+                // }
                 
-                if($category->eventOffers()->count() > 0){
-                    return response()->json(['success' => false, 'error' => trans('messages.event_category.has_event_rule_error')], 400);
-                }
+                // if($category->eventOffers()->count() > 0){
+                //     return response()->json(['success' => false, 'error' => trans('messages.event_category.has_event_rule_error')], 400);
+                // }
                 
-                if($category->eventRules()->count() > 0){
-                    return response()->json(['success' => false, 'error' => trans('messages.event_category.has_event_offer_error')], 400);                    
-                }
+                // if($category->eventRules()->count() > 0){
+                //     return response()->json(['success' => false, 'error' => trans('messages.event_category.has_event_offer_error')], 400);                    
+                // }
 
                 $category->deleted_by = auth('web')->id();
                 $category->save();

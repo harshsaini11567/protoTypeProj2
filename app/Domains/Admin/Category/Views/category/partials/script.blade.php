@@ -215,4 +215,5 @@ $(document).on('shown.bs.modal', '.modal', function () {
         });
     });
 @endcan
+
 </script>

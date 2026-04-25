@@ -12,33 +12,56 @@ use Yajra\DataTables\Html\Column;
 
 class CategoryDataTable extends DataTable
 {
-    public $customPageLength = 10;
-
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
-        return (new EloquentDataTable($query->with(['creator', 'updater', 'deleter'])))
+        return (new EloquentDataTable($query->with('parent')))
             ->addIndexColumn()
-            ->editColumn('created_at', function ($record) {
-                return $record->created_at?->translatedFormat(config('constant.date_format.date_time')) ?? '-';
+
+            // =========================
+            // CATEGORY NAME (INDENTED)
+            // =========================
+            ->editColumn('name', function ($row) {
+
+                if ($row->parent_id) {
+                    return '↳ ' . ucwords($row->name);
+                }
+
+                return '<strong>' . ucwords($row->name) . '</strong>';
             })
-            ->editColumn('name', function ($record) {
-                return $record->name ? ucwords($record->name) : '-';
+
+            // =========================
+            // PARENT CATEGORY
+            // =========================
+            ->editColumn('parent', function ($row) {
+                return $row->parent ? ucwords($row->parent->name) : '-';
             })
-            ->editColumn('created_by', function ($record) {
-                return $record->creator ? ucwords($record->creator->name) : '-';
+
+            // =========================
+            // TYPE (CATEGORY / SUBCATEGORY)
+            // =========================
+            ->editColumn('type', function ($row) {
+                return $row->parent_id
+                    ? '<span class="badge bg-info">Sub Category</span>'
+                    : '<span class="badge bg-success">Category</span>';
             })
-            ->editColumn('updated_by', function ($record) {
-                return $record->updater ? ucwords($record->updater->name) : '-';
+
+            // =========================
+            // CREATED AT
+            // =========================
+            ->editColumn('created_at', function ($row) {
+                return $row->created_at?->format('d-m-Y H:i') ?? '-';
             })
-            ->editColumn('deleted_by', function ($record) {
-                return $record->deleter ? ucwords($record->deleter->name) : '-';
-            })
-            ->addColumn('action', function ($record) {
+
+            // =========================
+            // ACTION BUTTONS
+            // =========================
+            ->addColumn('action', function ($row) {
+
                 $buttons = '<div class="action-col">';
 
                 if (Gate::check('category_show')) {
                     $buttons .= view('Components::action-button', [
-                        'route' => route('categories.show', $record->uuid),
+                        'route' => route('categories.show', $row->uuid),
                         'class' => 'btnViewCategory',
                         'btnType' => 'view',
                     ])->render();
@@ -46,7 +69,7 @@ class CategoryDataTable extends DataTable
 
                 if (Gate::check('category_edit')) {
                     $buttons .= view('Components::action-button', [
-                        'route' => route('categories.edit', $record->uuid),
+                        'route' => route('categories.edit', $row->uuid),
                         'class' => 'btnEditCategory',
                         'btnType' => 'edit',
                     ])->render();
@@ -54,23 +77,37 @@ class CategoryDataTable extends DataTable
 
                 if (Gate::check('category_delete')) {
                     $buttons .= view('Components::action-button', [
-                        'route' => route('categories.destroy', $record->uuid),
+                        'route' => route('categories.destroy', $row->uuid),
                         'class' => 'deleteCategoryBtn',
                         'btnType' => 'delete',
                     ])->render();
                 }
+
                 $buttons .= '</div>';
+
                 return $buttons;
             })
-            ->setRowId('id')
-            ->rawColumns(['action']);
+
+            ->rawColumns(['name', 'type', 'action']);
     }
 
+    // =========================
+    // QUERY (PARENT → CHILD ORDER)
+    // =========================
     public function query(Category $model): QueryBuilder
     {
-        return $model->newQuery();
+        return $model->newQuery()
+            ->with('parent')
+            ->orderByRaw('
+                COALESCE(parent_id, id) ASC,
+                parent_id IS NOT NULL ASC,
+                name ASC
+            ');
     }
 
+    // =========================
+    // HTML CONFIG
+    // =========================
     public function html(): HtmlBuilder
     {
         $pagination = PaginationSettings('category_pagination');
@@ -79,53 +116,52 @@ class CategoryDataTable extends DataTable
             ->setTableId('categories-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->orderBy(2, 'desc')
-            ->selectStyleSingle()
+            ->orderBy(1)
             ->lengthMenu($pagination['lengthMenu'])
             ->parameters([
                 'pageLength' => $pagination['pageLength'],
                 'responsive' => true,
                 'pagingType' => 'simple_numbers',
+
                 'language' => [
-                    'emptyTable' => trans('cruds.datatable.data_not_found'),
+                    'emptyTable' => 'No categories found'
                 ],
-                'drawCallback' => 'function(settings) {
-                    var api = this.api();
-                    var data = api.rows({ page: "current" }).data();
-                    var hasData = data.length > 0;
-                    var columnCount = $("#categories-table").find("th").length;
-                    $("#categories-table").data("has_data", hasData);
-                    if (!hasData) {
-                        setTimeout(function(){
-                            $("#categories-table").find("th, td").css("display", "table-cell");
-                            $("#categories-table").find(".dt-empty").attr("colspan", columnCount);
-                        }, 500);
-                    }
-                    $(window).on("resize", function () {
-                        if (!$("#categories-table").data("has_data")) {
-                            setTimeout(function(){
-                                $("#categories-table").find("th, td").css("display", "table-cell");
-                                $("#categories-table").find(".dt-empty").attr("colspan", columnCount);
-                            }, 500);
-                        }
-                    });
-                }'
             ]);
     }
 
+    // =========================
+    // COLUMNS
+    // =========================
     public function getColumns(): array
     {
         return [
-            Column::make('DT_RowIndex')->title(trans('global.sno'))->orderable(false)->searchable(false),
-            Column::make('name')->title(trans('cruds.category.fields.name')),
-            // Column::make('created_by')->title(trans('cruds.category.fields.created_by')),
-            // Column::make('updated_by')->title(trans('cruds.category.fields.updated_by')),
-            // Column::make('deleted_by')->title(trans('cruds.category.fields.deleted_by')),
-            Column::make('created_at')->title(trans('cruds.category.fields.created_at')),
-            Column::computed('action')->orderable(false)->exportable(false)->printable(false)->width(200)->addClass('text-center'),
+            Column::make('DT_RowIndex')
+                ->title('S.No')
+                ->orderable(false)
+                ->searchable(false),
+
+            Column::make('name')->title('Category Name'),
+
+            Column::make('parent')->title('Parent Category'),
+
+            Column::make('type')->title('Type'),
+
+            Column::make('created_at')->title('Created At'),
+
+            Column::computed('action')
+                ->title('Action')
+                ->orderable(false)
+                ->searchable(false)
+                ->exportable(false)
+                ->printable(false)
+                ->width(150)
+                ->addClass('text-center'),
         ];
     }
 
+    // =========================
+    // FILE NAME EXPORT
+    // =========================
     protected function filename(): string
     {
         return 'Categories_' . date('YmdHis');

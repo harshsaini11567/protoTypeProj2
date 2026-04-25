@@ -28,16 +28,17 @@ class DailyActivityController extends Controller
      */
     public function index(DailyActivityDataTable $dataTable)
     {
+
         // abort_if(Gate::denies('daily_activity_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         try {
-            $projects = Project::where('status', 'active')->get();
+            $projects = Project::all();
 
             return $dataTable->render('DailyActivity::index', compact('projects'));
             
         } catch (\Exception $e) {
-            // dd($e);
-            report($e);
+            dd($e);
+            // report($e);
             return abort(500);
         }
     }
@@ -49,7 +50,7 @@ public function create()
 
     try {
         $users = User::pluck('name', 'id');
-        $projects = Project::where('status', 'active')->get();
+        $projects = Project::all();
 
         $viewHTML = view('DailyActivity::create', compact('users', 'projects'))->render();
 
@@ -146,7 +147,7 @@ public function create()
         try {
             $activity = DailyActivity::where('uuid', $uuid)->firstOrFail();
             $users = User::pluck('name', 'id');
-            $projects = Project::where('status', 'active')->get();
+            $projects = Project::all();
 
               $html = view('DailyActivity::edit', compact('activity', 'users', 'projects'))->render();
 

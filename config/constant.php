@@ -286,6 +286,24 @@ return [
         "status" => "active",
         "trial_end" => null,
         "trial_start" => null
-    ]
+    ],
+
+    "tech_stack" => [
+                'Laravel',
+            'React',
+            'Vue',
+            'Node.js',
+            'Flutter',
+            'React Native',
+            'MySQL',
+            'MongoDB',
+    ],
+    'clients' => [
+        'Google',
+        'Microsoft',
+        'Amazon',
+        'Meta',
+        'Startup XYZ',
+    ],
 
 ];
