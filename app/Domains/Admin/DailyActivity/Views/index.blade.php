@@ -8,10 +8,6 @@
 <link href="{{ asset('admin-assets/vendor/select2/css/select2.min.css') }}" rel="stylesheet" type="text/css" />
 
 <style>
-.form-control {
-
-    color: chocolate;
-}
 .select2-container {
     width: 100% !important;
 }
