@@ -110,7 +110,7 @@
                     @endforeach
                 </ul> --}}
 
-                <select class="form-control select2_category" name="category_id">
+                <select class="form-control select2_category default_select outline_gray" name="category_id">
                         <option value="">       
                             
                     Select Category
@@ -181,7 +181,7 @@
                         </div>
 
                         <div class="work_log_hours">
-                            <select name="logs[0][hours]" class="form-control task-hours select2_time ">
+                            <select name="logs[0][hours]" class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
                                 <option value="">Select Time</option>
 
                                 @for ($h = 0; $h <= 12; $h++)
