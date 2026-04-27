@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('project_id')->nullable()->constrained('projects')->onDelete('set null');
             $table->string('other_description')->nullable();
             $table->date('report_date');
-            $table->decimal('work_hours', 4, 2);
+            $table->decimal('total_hours', 5, 2)->default(0);
             $table->timestamps();
             $table->softDeletes();
         });

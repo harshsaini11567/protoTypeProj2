@@ -13,16 +13,16 @@ class StoreRequest extends FormRequest
 
     public function rules(): array
     {
+        // dd($this->all());
         return [
-            'user_id' => ['required', 'exists:users,id'],
+            'user_id' => [
+                'required',
+                'exists:users,id'
+            ],
 
-            'project_id' => ['nullable', 'exists:projects,id'],
-
-            'other_description' => [
-                'nullable',
-                'string',
-                'max:255',
-                'required_if:project_id,other' // optional logic (explained below)
+            'project_id' => [
+                'required',
+                'exists:projects,id'
             ],
 
             'report_date' => [
@@ -31,42 +31,45 @@ class StoreRequest extends FormRequest
                 'before_or_equal:today'
             ],
 
-            'work_hours' => [
+            'logs' => [
+                'required',
+                'array',
+                'min:1'
+            ],
+
+            'logs.*.category_id' => [
+                'required',
+                'exists:categories,id'
+            ],
+
+            'logs.*.task_name' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+
+            'logs.*.hours' => [
                 'required',
                 'numeric',
-                'min:0.5',
-                'max:24'
+                'min:0.5'
             ],
         ];
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
-            'user_id.required' => 'User is required.',
-            'user_id.exists' => 'Selected user is invalid.',
+            'logs.required' => 'At least one task is required.',
 
-            'project_id.exists' => 'Selected project is invalid.',
+            'logs.*.category_id.required' => 'Category is required.',
+            'logs.*.category_id.exists'   => 'Invalid category selected.',
 
-            'other_description.required_if' => 'Description is required when project is Other.',
+            'logs.*.task_name.required' => 'Task name is required.',
+            'logs.*.task_name.string'   => 'Task name must be a string.',
 
-            'report_date.required' => 'Report date is required.',
-            'report_date.before_or_equal' => 'Report date cannot be future.',
-
-            'work_hours.required' => 'Work hours is required.',
-            'work_hours.min' => 'Minimum 0.5 hour required.',
-            'work_hours.max' => 'Maximum 24 hours allowed.',
-        ];
-    }
-
-    public function attributes()
-    {
-        return [
-            'user_id' => 'user',
-            'project_id' => 'project',
-            'other_description' => 'description',
-            'report_date' => 'report date',
-            'work_hours' => 'work hours',
+            'logs.*.hours.required' => 'Hours is required.',
+            'logs.*.hours.numeric'  => 'Hours must be numeric.',
+            'logs.*.hours.min'      => 'Minimum task hours is 0.5.',
         ];
     }
 }

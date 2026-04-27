@@ -27,7 +27,7 @@ class DailyActivityDataTable extends DataTable
                     if (strtolower($record->project->name) === 'other') {
                         return 'Other ( ' . e($record->other_description) . ' )';
                     }
-                    return e($record->project->name);
+                return e($record->project->title);
                 }
                 return e($record->other_description) ?? '—';
             })
@@ -38,9 +38,9 @@ class DailyActivityDataTable extends DataTable
                     : '—';
             })
 
-            ->editColumn('work_hours', function ($record) {
-                $hours   = (int) $record->work_hours;
-                $minutes = round(($record->work_hours - $hours) * 60);
+            ->editColumn('total_hours', function ($record) {
+                $hours   = (int) $record->total_hours;
+                $minutes = round(($record->total_hours - $hours) * 60);
                 return sprintf('%02d:%02d', $hours, $minutes);
             })
 
@@ -61,21 +61,21 @@ class DailyActivityDataTable extends DataTable
                     ])->render();
                 }
 
-                if (Gate::check('daily_activity_edit')) {
-                    $buttons .= view('Components::action-button', [
-                        'route'   => route('daily_activity.edit', $record->uuid),
-                        'class'   => 'btnEditActivity',
-                        'btnType' => 'edit',
-                    ])->render();
-                }
+                // if (Gate::check('daily_activity_edit')) {
+                //     $buttons .= view('Components::action-button', [
+                //         'route'   => route('daily_activity.edit', $record->uuid),
+                //         'class'   => 'btnEditActivity',
+                //         'btnType' => 'edit',
+                //     ])->render();
+                // }
 
-                if (Gate::check('daily_activity_delete')) {
-                    $buttons .= view('Components::action-button', [
-                        'route'   => route('daily_activity.destroy', $record->uuid),
-                        'class'   => 'deleteActivityBtn',
-                        'btnType' => 'delete',
-                    ])->render();
-                }
+                // if (Gate::check('daily_activity_delete')) {
+                //     $buttons .= view('Components::action-button', [
+                //         'route'   => route('daily_activity.destroy', $record->uuid),
+                //         'class'   => 'deleteActivityBtn',
+                //         'btnType' => 'delete',
+                //     ])->render();
+                // }
 
                 $buttons .= '</div>';
                 return $buttons;
@@ -85,7 +85,7 @@ class DailyActivityDataTable extends DataTable
 
             ->filterColumn('project', function ($query, $keyword) {
                 $query->whereHas('project', function ($q) use ($keyword) {
-                    $q->where('name', 'like', "%$keyword%");
+                   $q->where('title', 'like', "%$keyword%");
                 })->orWhere('other_description', 'like', "%$keyword%");
             })
 
@@ -184,12 +184,12 @@ class DailyActivityDataTable extends DataTable
 
             Column::make('project')
                 ->title('Project')
-                ->name('project.name'),  // used for searching
+                ->name('project.title'),  // used for searching
 
             Column::make('report_date')
                 ->title('Report Date'),
 
-            Column::make('work_hours')
+            Column::make('total_hours')
                 ->title('Work Hours'),
 
             Column::make('created_at')

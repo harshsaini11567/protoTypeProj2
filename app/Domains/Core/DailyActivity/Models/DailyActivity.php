@@ -11,7 +11,6 @@ use Illuminate\Support\Str;
 
 class DailyActivity extends Model
 {
-
     use HasFactory, SoftDeletes;
 
     protected $table = 'daily_activities';
@@ -20,25 +19,23 @@ class DailyActivity extends Model
         'uuid',
         'user_id',
         'project_id',
-        'other_description',
         'report_date',
-        'work_hours',
+        'total_hours',
     ];
 
     protected $casts = [
         'report_date' => 'date',
-        'work_hours'  => 'decimal:2',
+        'total_hours' => 'decimal:2',
     ];
 
     protected static function boot(): void
     {
         parent::boot();
+
         static::creating(function ($model) {
             $model->uuid = (string) Str::uuid();
         });
     }
-
-    // ─── Relationships ────────────────────────────
 
     public function user()
     {
@@ -50,23 +47,27 @@ class DailyActivity extends Model
         return $this->belongsTo(Project::class);
     }
 
-    // ─── Accessors ────────────────────────────────
+    public function logs()
+    {
+        return $this->hasMany(
+            DailyActivityLog::class,
+            'daily_activity_id'
+        );
+    }
 
     public function getProjectLabelAttribute(): string
     {
-        if ($this->project_id && $this->project) {
-            if (strtolower($this->project->name) === 'other') {
-                return 'Other ( ' . $this->other_description . ' )';
-            }
-            return $this->project->name;
-        }
-        return $this->other_description ?? '—';
+        return $this->project?->title ?? '—';
     }
 
     public function getFormattedWorkHoursAttribute(): string
     {
-        $hours   = (int) $this->work_hours;
-        $minutes = round(($this->work_hours - $hours) * 60);
+        $hours = (int) $this->total_hours;
+
+        $minutes = round(
+            ($this->total_hours - $hours) * 60
+        );
+
         return sprintf('%02d:%02d', $hours, $minutes);
     }
 }

@@ -46,7 +46,7 @@ class StoreRequest extends FormRequest
                 'before_or_equal:today'
             ],
 
-            'work_hours' => [
+            'total_hours' => [
                 'required',
                 'numeric',
                 'min:0.5',
@@ -68,9 +68,9 @@ class StoreRequest extends FormRequest
             'report_date.required' => 'Report date is required.',
             'report_date.before_or_equal' => 'Report date cannot be future.',
 
-            'work_hours.required' => 'Work hours is required.',
-            'work_hours.min' => 'Minimum 0.5 hour required.',
-            'work_hours.max' => 'Maximum 24 hours allowed.',
+            'total_hours.required' => 'Work hours is required.',
+            'total_hours.min' => 'Minimum 0.5 hour required.',
+            'total_hours.max' => 'Maximum 24 hours allowed.',
         ];
     }
 
@@ -81,7 +81,7 @@ class StoreRequest extends FormRequest
             'project_id' => 'project',
             'other_description' => 'description',
             'report_date' => 'report date',
-            'work_hours' => 'work hours',
+            'total_hours' => 'work hours',
         ];
     }
 }
