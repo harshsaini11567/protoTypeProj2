@@ -16,12 +16,13 @@
                     <div class="col-md-6">
                         <div class="form-group mb-0">
                             <label class="form-label">Reporting Date</label>
-                            <input type="date"
-                                   name="report_date"
-                                   class="form-control"
-                                   value="{{ date('Y-m-d') }}"
-                                   max="{{ date('Y-m-d') }}"
-                                   required>
+                            <input type="text"
+                                id="report_date"
+                                name="report_date"
+                                class="form-control"
+                                placeholder="Select Date Range"
+                                readonly
+                                required>
                         </div>
                     </div>
 
@@ -223,7 +224,8 @@
                     </div>
 
                      <div class="new_task_block">
-                        <button type="button" class="new_task_addBtn">
+                        {{-- <button type="button" class="new_task_addBtn"> --}}
+                            <button type="button"  class="new_task_addBtn"  data-category-id="1">
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                                 <g clip-path="url(#clip0_402_25)">
                                     <path d="M13.4531 6.45312H7.54688V0.546875C7.54688 0.244836 7.30204 0 7 0C6.69796 0 6.45312 0.244836 6.45312 0.546875V6.45312H0.546875C0.244836 6.45312 0 6.69796 0 7C0 7.30204 0.244836 7.54688 0.546875 7.54688H6.45312V13.4531C6.45312 13.7552 6.69796 14 7 14C7.30204 14 7.54688 13.7552 7.54688 13.4531V7.54688H13.4531C13.7552 7.54688 14 7.30204 14 7C14 6.69796 13.7552 6.45312 13.4531 6.45312Z" fill="white" />
@@ -313,4 +315,36 @@
             Save
         </button>
     </div>
+
 </div>
+
+
+<script>
+$(document).ready(function () {
+    $('#report_date').daterangepicker({
+        parentEl: '.modal',
+        autoUpdateInput: false,
+        singleDatePicker: true,
+        showDropdowns: true,
+
+        locale: {
+            format: 'DD-MMMM-YYYY', // 27-April-2026
+            cancelLabel: 'Clear'
+        },
+
+        minDate: moment().subtract(1, 'days'),
+        maxDate: moment(),
+        startDate: moment()
+    });
+
+    $('#report_date').on('apply.daterangepicker', function(ev, picker) {
+        $(this).val(
+            picker.startDate.format('DD-MMMM-YYYY')
+        );
+    });
+
+    $('#report_date').on('cancel.daterangepicker', function() {
+        $(this).val('');
+    });
+});
+</script>

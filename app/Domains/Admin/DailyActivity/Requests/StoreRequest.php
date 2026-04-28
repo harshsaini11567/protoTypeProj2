@@ -13,6 +13,7 @@ class StoreRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        // dd($this->all());
         if ($this->has('logs')) {
 
             $logs = $this->logs;

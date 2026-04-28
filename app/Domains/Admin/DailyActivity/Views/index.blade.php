@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.0/css/responsive.dataTables.min.css">
 
 <link href="{{ asset('admin-assets/vendor/select2/css/select2.min.css') }}" rel="stylesheet" type="text/css" />
+<!-- CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css">
 
 <style>
 .select2-container {
@@ -14,6 +16,14 @@
 
 .activity-item .btn {
     height: 45px;
+}
+.daterangepicker td.active, .daterangepicker td.active:hover {
+    background-color: #357ebd;
+    border-color: transparent;
+    color: #000;
+}
+.daterangepicker .drp-buttons .btn{
+    color:#000;
 }
     </style>
 @endsection

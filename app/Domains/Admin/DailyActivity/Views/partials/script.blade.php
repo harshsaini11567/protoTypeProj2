@@ -3,6 +3,10 @@
 
 <script src="{{asset('admin-assets/vendor/select2/js/select2.min.js')}}"></script>
 
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" /> -->
+<script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
 {!! $dataTable->scripts() !!}
 
 <script>
@@ -339,28 +343,30 @@
     /* =========================
        GENERATE TIME OPTIONS
     ========================= */
-    function generateTimeOptions() {
-        let options = '';
+function generateTimeOptions() {
+    let options = '';
 
-        for (let h = 0; h <= 12; h++) {
-            for (let m = 0; m < 60; m += 5) {
+    for (let h = 0; h <= 12; h++) {
+        for (let m = 0; m < 60; m += 1) {   // changed from 5 to 1
+            let hh = String(h).padStart(2, '0');
+            let mm = String(m).padStart(2, '0');
 
-                let hh = String(h).padStart(2, '0');
-                let mm = String(m).padStart(2, '0');
-
-                options += `<option value="${hh}:${mm}"></option>`;
-            }
+            options += `<option value="${hh}:${mm}"></option>`;
         }
-
-        return options;
     }
+
+    return options;
+}
 
 
     // ADD CATEGORY
     $(document).on("change", ".add-category", function() {
 
-        let categoryId = $(this).find("option:selected").val();
-        let categoryName = $(this).find("option:selected").text();
+        // let categoryId = $(this).find("option:selected").val();
+        // let categoryName = $(this).find("option:selected").text();
+
+        let categoryId = $(this).val();
+        let categoryName = $(this).find(":selected").text();
 
         if (!categoryId) return;
 
@@ -375,8 +381,33 @@
                     <span class="work_log_time">0 hrs</span>
                 </div>
 
+<<<<<<< Updated upstream
                 <button type="button" class="work_item_delete">
                     ${deleteSVG}
+=======
+                <div class="work_log_hours">
+                    <select name="logs[${taskIndex}][hours]"
+                            class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
+                        ${generateTimeSelectOptions()}
+                    </select>
+                    <span class="work_log_timeInfo">H</span>
+                </div>
+
+                          <div class="work_log_close">
+                            <button type="button" class="work_log_cancel">
+                              ${cancelSVG}
+                            </button>
+                        </div>
+
+            </div>
+
+            <div class="new_task_block">
+                <button type="button"
+                        class="new_task_addBtn"
+                        data-category-id="${categoryId}">
+                        ${addTaskSVG}
+                    Add Task
+>>>>>>> Stashed changes
                 </button>
             </div>
 
@@ -433,7 +464,15 @@
 
     $(document).on("click", ".new_task_addBtn", function() {
 
-        let categoryId = $(this).data("category-id");
+        // let categoryId = $(this).data("category-id");
+        let categoryId = $(this)
+        .closest(".work_log_item_body")
+        .find('input[name*="[category_id]"]')
+        .first()
+        .val();
+
+        if (!categoryId) return;
+
         let taskIndex = Date.now();
 
         let html = `
@@ -450,13 +489,13 @@
                     placeholder="Enter your task">
             </div>
 
-            <div class="work_log_hours">
-                <select name="logs[${taskIndex}][hours]"
-                        class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
-                    ${generateTimeSelectOptions()}
-                </select>
-                <span class="work_log_timeInfo">H</span>
-            </div>
+        <div class="work_log_hours">
+            <select name="logs[${taskIndex}][hours]"
+                    class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
+                ${generateTimeSelectOptions()}
+            </select>
+             <span class="work_log_timeInfo">H</span>
+        </div>
 
             <div class="work_log_close">
                 <button type="button" class="work_log_cancel">
@@ -553,12 +592,10 @@ function formatHours(totalHours) {
 
     // ================= TIME OPTIONS (ONLY ONE FUNCTION) =================
     function generateTimeSelectOptions() {
-
         let options = '<option value="">Select Time</option>';
 
         for (let h = 0; h <= 12; h++) {
-            for (let m = 0; m < 60; m += 5) {
-
+            for (let m = 0; m < 60; m += 1) {   // changed from 5 to 1
                 let hh = String(h).padStart(2, '0');
                 let mm = String(m).padStart(2, '0');
 
