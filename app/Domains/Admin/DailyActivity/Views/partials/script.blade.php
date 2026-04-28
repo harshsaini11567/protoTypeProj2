@@ -381,35 +381,17 @@ function generateTimeOptions() {
                     <span class="work_log_time">0 hrs</span>
                 </div>
 
-<<<<<<< Updated upstream
-                <button type="button" class="work_item_delete">
-                    ${deleteSVG}
-=======
-                <div class="work_log_hours">
-                    <select name="logs[${taskIndex}][hours]"
-                            class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
-                        ${generateTimeSelectOptions()}
-                    </select>
-                    <span class="work_log_timeInfo">H</span>
-                </div>
+          
 
-                          <div class="work_log_close">
+                          <div class="work_item_delete">
                             <button type="button" class="work_log_cancel">
-                              ${cancelSVG}
+                              ${deleteSVG}
                             </button>
                         </div>
 
             </div>
 
-            <div class="new_task_block">
-                <button type="button"
-                        class="new_task_addBtn"
-                        data-category-id="${categoryId}">
-                        ${addTaskSVG}
-                    Add Task
->>>>>>> Stashed changes
-                </button>
-            </div>
+ 
 
             <div class="work_log_item_body">
 
@@ -535,31 +517,74 @@ function generateTimeOptions() {
 </script>
 
 <script>
+// function calculateTotalHours() {
+
+//     let totalMinutes = 0;
+
+//     $(".task-hours").each(function () {
+
+//         let val = $(this).val();
+
+//         if (!val || !val.includes(":")) return;
+
+//         let parts = val.split(":");
+
+//         let h = parseInt(parts[0]) || 0;
+//         let m = parseInt(parts[1]) || 0;
+
+//         let minutes = (h * 60) + m;
+
+//         totalMinutes += minutes;
+//     });
+
+//     let totalHours = totalMinutes / 60;
+
+//     // show clean format (BEST)
+//     $(".total_time").text(formatHours(totalHours));
+// } 
+
 function calculateTotalHours() {
+    let grandTotalMinutes = 0;
 
-    let totalMinutes = 0;
+    // loop every category block
+    $(".work_log_item").each(function () {
 
-    $(".task-hours").each(function () {
+        let categoryMinutes = 0;
 
-        let val = $(this).val();
+        $(this).find(".task-hours").each(function () {
+            let val = $(this).val();
 
-        if (!val || !val.includes(":")) return;
+            if (!val || !val.includes(":")) return;
 
-        let parts = val.split(":");
+            let [h, m] = val.split(":");
 
-        let h = parseInt(parts[0]) || 0;
-        let m = parseInt(parts[1]) || 0;
+            h = parseInt(h) || 0;
+            m = parseInt(m) || 0;
 
-        let minutes = (h * 60) + m;
+            let minutes = (h * 60) + m;
 
-        totalMinutes += minutes;
+            categoryMinutes += minutes;
+            grandTotalMinutes += minutes;
+        });
+
+        // update category total
+        $(this).find(".work_log_time").text(
+            formatMinutes(categoryMinutes)
+        );
     });
 
-    let totalHours = totalMinutes / 60;
+    // update overall total
+    $(".total_time").text(
+        formatMinutes(grandTotalMinutes)
+    );
+}
 
-    // show clean format (BEST)
-    $(".total_time").text(formatHours(totalHours));
-} 
+function formatMinutes(totalMinutes) {
+    let h = Math.floor(totalMinutes / 60);
+    let m = totalMinutes % 60;
+
+    return `${h}h ${m}m`;
+}
 
 // LIVE INPUT EVENT (ALL INPUTS)
 $(document).on("change", ".task-hours", function () {

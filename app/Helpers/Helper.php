@@ -441,4 +441,18 @@ if (!function_exists('normalize_social_handle')) {
     }
 }
 
+if (!function_exists('formatHours')) {
+    function formatHours($decimalHours = 0): string
+    {
+        $decimalHours = (float) $decimalHours;
+
+        $totalMinutes = round($decimalHours * 60);
+
+        $hours = floor($totalMinutes / 60);
+        $minutes = $totalMinutes % 60;
+
+        return sprintf('%02d:%02d', $hours, $minutes);
+    }
+}
+
 
