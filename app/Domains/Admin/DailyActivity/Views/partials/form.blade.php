@@ -297,31 +297,20 @@
                                 </svg>
                             </button>
                         </div>
-
                     </div>
-
                 </div>
             </div> --}}
-
-
         </div>
     </div>
-
-
-    <input type="hidden" name="user_id" value="{{ auth()->user()->id ?? '' }}">
-
-    <div class="card-footer">
-        <div class="form_btn d-flex gap-2 justify-content-end">
-
-            <button type="button" class="def-btn" data-bs-dismiss="modal">
-                Close
-            </button>
-
-            <button type="submit" class="submitBtn fill-btn">
-                Save
-            </button>
-
-        </div>
+</div>
+<input type="hidden" name="user_id" value="{{ auth()->user()->id ?? '' }}">
+<div class="card-footer">
+    <div class="form_btn d-flex gap-2 justify-content-end p-0">
+        <button type="button" class="def-btn" data-bs-dismiss="modal">
+            Close
+        </button>
+        <button type="submit" class="submitBtn fill-btn">
+            Save
+        </button>
     </div>
-
 </div>

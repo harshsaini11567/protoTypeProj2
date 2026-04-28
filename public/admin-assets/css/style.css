@@ -1879,8 +1879,8 @@ table.dataTable tfoot th{
   gap: 12px;
 }
 .default_select{
-  border: 1px solid var(--gray-neutral-900);
-  background-color: #4a2427;
+  border: 1px solid #4a2427 !important;
+  background-color: #4a2427 !important;
 }
 .default_select + .select2-container--default .select2-selection--single{
   border-color: var(--gray-neutral-900) !important;
@@ -1925,9 +1925,11 @@ table.dataTable tfoot th{
   background-color: var(--light-main-bg) !important;
   border: var(--tz-border-width) solid var(--light-main-bg) !important;
 }
-.arrow_none + .select2-container--default .select2-selection__arrow{
+.arrow_none + .select2-container--default .select2-selection__arrow,
+.arrow_none + .select2-container--default .select2-selection__clear{
   display: none;
 }
+
 .default_select.w-180 + .select2-container{
   min-width: 180px;
   width: 180px !important;
@@ -2008,7 +2010,8 @@ table.dataTable tfoot th{
 .req_star{
   color: #DC2626;
 }
-.outline_gray.default_select + .select2-container--default .select2-selection--single{
+.outline_gray.default_select + .select2-container--default .select2-selection--single,
+.outline_gray.default_select + .select2-container--default .select2-selection--multiple{
   border-color: #4a2427 !important;
   background-color: #4a2427 !important;
 }
@@ -2016,9 +2019,17 @@ table.dataTable tfoot th{
 .outline_gray.default_select + .select2-container--default .select2-selection__placeholder{
   color: var(--tz-menu-item-hover-color) !important;
 }
-.select2-container--default .select2-selection--single .select2-selection__rendered{
+.select2-container--default .select2-selection--single .select2-selection__rendered,
+.select2-container--default .select2-selection--multiple .select2-selection__rendered,
+.outline_gray.default_select + .select2-container .select2-selection--multiple .select2-search__field{
   color: var(--tz-menu-item-hover-color) !important;
 }
+.default_select + .select2-container--default .select2-selection--multiple .select2-selection__choice{
+  font-size: 13px;
+  border-color: #5e3b3e !important;
+  background-color: #5e3b3e !important;
+}
+
 .form_btn{
   display: flex;
   display: -webkit-flex;
@@ -2532,6 +2543,8 @@ td .action-col>*:first-child:active{
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 16px;
 }
 .work_log_top .dropdown-toggle{
@@ -2564,7 +2577,7 @@ td .action-col>*:first-child:active{
 .work_log_item{
   background-color: var(--light-main-bg);
   border-radius: 8px;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 .work_log_item + .work_log_item{
   margin-top: 14px;
@@ -2575,6 +2588,9 @@ td .action-col>*:first-child:active{
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-radius: 8px 8px 0 0;
 }
 .work_item_delete{
   background-color: transparent;
@@ -2633,7 +2649,7 @@ td .action-col>*:first-child:active{
   width: 100%;
 }
 .work_log_hours{
-  width: 180px;
+  width: 145px;
   position: relative;
 }
 .work_log_hours input{
@@ -2665,6 +2681,24 @@ td .action-col>*:first-child:active{
 .activity_date_project_inner{
   border-bottom: 1px solid var(--light-main-bg);
   padding-bottom: 26px;
+}
+.work_log_hours .default_select.min-w-auto + .select2-container{
+  min-width: 145px;
+}
+
+.modal-body .card-footer{
+  width: 100%;
+}
+.modal .modal-body .table th{
+  color: #fff;
+  border-top: 1px solid var(--light-main-bg) !important;
+  padding-left: 0;
+  border-bottom: none !important;
+}
+.modal .modal-body .table td{
+  color: var(--burgundy-100);
+  border-top: 1px solid var(--light-main-bg) !important;
+  border-bottom: none !important;
 }
 
 
@@ -2838,11 +2872,13 @@ td .action-col>*:first-child:active{
   .card-head{
     margin-bottom: 14px;
   }
-  .receipts_block{
+  .receipts_block,
+  .work_log_itemRow{
     flex-wrap: wrap;
     -webkit-flex-wrap: wrap;
   }
-  .receipts_box{
+  .receipts_box,
+  .work_log_item_left{
     flex: 0 0 100%;
     -webkit-flex: 0 0 100%;
     max-width: 100%;
@@ -2858,6 +2894,23 @@ td .action-col>*:first-child:active{
     padding: 0 0 10px;
   }
   .new-image-box>img{height: 150px;}
+  .work_log_item_top,
+  .work_log_item_body{
+    padding: 10px;
+  }
+  .work_log_itemRow{
+    gap: 10px;
+  }
+  .work_log_hours{
+    width: calc(100% - 30px);
+  }
+  .work_log_itemRow + .work_log_itemRow{
+    border-top: 1px solid var(--light-main-bg);
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  
+
 }
 
 .img-prevarea .remove-specialty-icon-main .btn{

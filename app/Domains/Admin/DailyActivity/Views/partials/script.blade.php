@@ -16,7 +16,7 @@
     $(document).on('shown.bs.modal', '#AddActivity', function() {
         $('.select2_category').select2({
             width: '100%',
-            dropdownParent: $('#AddActivity'),
+            dropdownParent: $('.work_log_top'),
             placeholder: "Select Category"
         });
     });
@@ -36,9 +36,9 @@
             if (!$(this).hasClass("select2-hidden-accessible")) {
                 $(this).select2({
                     width: '100%',
-                    dropdownParent: $('#AddActivity'),
+                    dropdownParent: $(this).closest('.work_log_hours'),
                     placeholder: "Select Time",
-                    allowClear: true
+                    allowClear: false
                 });
             }
         });
@@ -367,61 +367,61 @@
         let taskIndex = Date.now();
 
         let html = `
-    <div class="work_log_item">
+        <div class="work_log_item">
 
-        <div class="work_log_item_top">
-            <div class="work_log_item_left">
-                <span class="work_log_title blue_text">${categoryName}</span>
-                <span class="work_log_time">0 hrs</span>
-            </div>
-
-            <button type="button" class="work_item_delete">
-                ${deleteSVG}
-            </button>
-        </div>
-
-        <div class="work_log_item_body">
-
-            <div class="work_log_itemRow">
-
-                <input type="hidden"
-                       name="logs[${taskIndex}][category_id]"
-                       value="${categoryId}">
-
-                <div class="work_log_input">
-                    <input type="text"
-                           name="logs[${taskIndex}][task_name]"
-                           class="form-control"
-                           placeholder="Enter your task">
+            <div class="work_log_item_top">
+                <div class="work_log_item_left">
+                    <span class="work_log_title blue_text">${categoryName}</span>
+                    <span class="work_log_time">0 hrs</span>
                 </div>
 
-                <div class="work_log_hours">
-                    <select name="logs[${taskIndex}][hours]"
-                            class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
-                        ${generateTimeSelectOptions()}
-                    </select>
-                </div>
-
-                          <div class="work_log_close">
-                            <button type="button" class="work_log_cancel">
-                              ${cancelSVG}
-                            </button>
-                        </div>
-
-            </div>
-
-            <div class="new_task_block">
-                <button type="button"
-                        class="new_task_addBtn"
-                        data-category-id="${categoryId}">
-                        ${addTaskSVG}
-                    Add Task
+                <button type="button" class="work_item_delete">
+                    ${deleteSVG}
                 </button>
             </div>
 
-        </div>
-    </div>
-    `;
+            <div class="work_log_item_body">
+
+                <div class="work_log_itemRow">
+
+                    <input type="hidden"
+                        name="logs[${taskIndex}][category_id]"
+                        value="${categoryId}">
+
+                    <div class="work_log_input">
+                        <input type="text"
+                            name="logs[${taskIndex}][task_name]"
+                            class="form-control"
+                            placeholder="Enter your task">
+                    </div>
+
+                    <div class="work_log_hours">
+                        <select name="logs[${taskIndex}][hours]"
+                                class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
+                            ${generateTimeSelectOptions()}
+                        </select>
+                        <span class="work_log_timeInfo">H</span>
+                    </div>
+
+                            <div class="work_log_close">
+                                <button type="button" class="work_log_cancel">
+                                ${cancelSVG}
+                                </button>
+                            </div>
+
+                </div>
+
+                <div class="new_task_block">
+                    <button type="button"
+                            class="new_task_addBtn"
+                            data-category-id="${categoryId}">
+                            ${addTaskSVG}
+                        Add Task
+                    </button>
+                </div>
+
+            </div>
+        </div> `;
 
         $("#work_log_result").append(html);
 
@@ -437,34 +437,34 @@
         let taskIndex = Date.now();
 
         let html = `
-    <div class="work_log_itemRow">
+        <div class="work_log_itemRow">
 
-        <input type="hidden"
-               name="logs[${taskIndex}][category_id]"
-               value="${categoryId}">
+            <input type="hidden"
+                name="logs[${taskIndex}][category_id]"
+                value="${categoryId}">
 
-        <div class="work_log_input">
-            <input type="text"
-                   name="logs[${taskIndex}][task_name]"
-                   class="form-control"
-                   placeholder="Enter your task">
-        </div>
+            <div class="work_log_input">
+                <input type="text"
+                    name="logs[${taskIndex}][task_name]"
+                    class="form-control"
+                    placeholder="Enter your task">
+            </div>
 
-        <div class="work_log_hours">
-            <select name="logs[${taskIndex}][hours]"
-                    class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
-                ${generateTimeSelectOptions()}
-            </select>
-        </div>
+            <div class="work_log_hours">
+                <select name="logs[${taskIndex}][hours]"
+                        class="form-control task-hours select2_time default_select outline_gray min-w-auto bg-light-theme arrow_none">
+                    ${generateTimeSelectOptions()}
+                </select>
+                <span class="work_log_timeInfo">H</span>
+            </div>
 
-        <div class="work_log_close">
-            <button type="button" class="work_log_cancel">
-                ${cancelSVG}
-            </button>
-        </div>
+            <div class="work_log_close">
+                <button type="button" class="work_log_cancel">
+                    ${cancelSVG}
+                </button>
+            </div>
 
-    </div>
-    `;
+        </div> `;
 
         $(this)
             .closest(".work_log_item_body")
@@ -544,7 +544,8 @@ function formatHours(totalHours) {
 
         $('.select2_category').select2({
             placeholder: "Select Category",
-            width: '100%'
+            width: '100%',
+            dropdownParent: $('.work_log_top'),
         });
 
     });
