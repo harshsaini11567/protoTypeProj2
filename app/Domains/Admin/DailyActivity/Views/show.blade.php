@@ -52,69 +52,50 @@
 
                     <!-- LOGS BY CATEGORY -->
                     @if($activity->logs->count())
-
                         <div class="mt-4">
-
                             @foreach($activity->logs->groupBy('category_id') as $categoryId => $logs)
-
-                                <div class="mb-4 p-3 border rounded">
-
+                                <div class="show_daily_report">
                                     <!-- CATEGORY NAME -->
-                                    <h5 class="mb-3">
+                                    <h5 class="daily_report_title">
                                         {{ optional($logs->first()->category)->name ?? 'Uncategorized' }}
                                     </h5>
-
-                                    <!-- TASK TABLE -->
-                                    <table class="table table-bordered mb-0">
-
-                                        <thead>
-                                            <tr>
-                                                <th>Task Name</th>
-                                                <th width="120">Hours</th>
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-                                            @foreach($logs as $log)
+                                    <div class="daily_report_body">
+                                        <table class="table">
+                                            <thead>
                                                 <tr>
-                                                    <td>{{ $log->task_name ?? 'N/A' }}</td>
-                                                    <td>{{ $log->hours ?? 0 }}</td>
+                                                    <th>Task Name</th>
+                                                    <th width="120">Hours</th>
                                                 </tr>
-                                            @endforeach
-                                        </tbody>
-
-                                        <!-- CATEGORY TOTAL -->
-                                        <tfoot>
-                                            <tr>
-                                                <th>Total</th>
-                                                <th>{{ $logs->sum('hours') }}</th>
-                                            </tr>
-                                        </tfoot>
-
-                                    </table>
-
+                                            </thead>
+                                            <tbody>
+                                                @foreach($logs as $log)
+                                                    <tr>
+                                                        <td>{{ $log->task_name ?? 'N/A' }}</td>
+                                                        <td>{{ $log->hours ?? 0 }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th>Total</th>
+                                                    <th>{{ $logs->sum('hours') }}</th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
                                 </div>
-
                             @endforeach
-
                         </div>
-
                     @else
                         <p class="mt-3 text-muted">No logs found.</p>
                     @endif
-
                 </div>
             </div>
 
             <!-- FOOTER -->
             <div class="modal-footer">
-                <button type="button"
-                        class="fill-btn m-0"
-                        data-bs-dismiss="modal">
-                    Close
-                </button>
+                <button type="button" class="fill-btn m-0" data-bs-dismiss="modal">Close</button>
             </div>
-
         </div>
     </div>
 </div>

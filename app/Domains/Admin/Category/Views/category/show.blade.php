@@ -11,72 +11,69 @@
             </div>
 
             {{-- BODY --}}
-            <div class="modal-body px-4 pb-4">
-
+            <div class="modal-body px-24px pb-32px">
                 <div class="card-body">
+                    <div class="normal_width_table">
+                        <table class="table table-striped">
+                            <tbody>
 
-                    <table class="table">
+                                {{-- NAME --}}
+                                <tr>
+                                    <th style="width:180px;">Name</th>
+                                    <td>{{ $category->name ?? 'N/A' }}</td>
+                                </tr>
 
-                        <tbody>
+                                {{-- TYPE --}}
+                                <tr>
+                                    <th>Type</th>
+                                    <td>
+                                        @if($category->parent_id)
+                                            <span class="badge bg-info">Sub Category</span>
+                                        @else
+                                            <span class="badge bg-success">Category</span>
+                                        @endif
+                                    </td>
+                                </tr>
 
-                            {{-- NAME --}}
-                            <tr>
-                                <th style="width:180px;">Name</th>
-                                <td>{{ $category->name ?? 'N/A' }}</td>
-                            </tr>
+                                {{-- PARENT CATEGORY --}}
+                                <tr>
+                                    <th>Parent Category</th>
+                                    <td>
+                                        {{ $category->parent->name ?? '-' }}
+                                    </td>
+                                </tr>
 
-                            {{-- TYPE --}}
-                            <tr>
-                                <th>Type</th>
-                                <td>
-                                    @if($category->parent_id)
-                                        <span class="badge bg-info">Sub Category</span>
-                                    @else
-                                        <span class="badge bg-success">Category</span>
-                                    @endif
-                                </td>
-                            </tr>
+                                {{-- CREATED BY --}}
+                                <tr>
+                                    <th>Created By</th>
+                                    <td>{{ $category->creator->name ?? '-' }}</td>
+                                </tr>
 
-                            {{-- PARENT CATEGORY --}}
-                            <tr>
-                                <th>Parent Category</th>
-                                <td>
-                                    {{ $category->parent->name ?? '-' }}
-                                </td>
-                            </tr>
+                                {{-- UPDATED BY --}}
+                                <tr>
+                                    <th>Updated By</th>
+                                    <td>{{ $category->updater->name ?? '-' }}</td>
+                                </tr>
 
-                            {{-- CREATED BY --}}
-                            <tr>
-                                <th>Created By</th>
-                                <td>{{ $category->creator->name ?? '-' }}</td>
-                            </tr>
+                                {{-- CREATED AT --}}
+                                <tr>
+                                    <th>Created At</th>
+                                    <td>
+                                        {{ $category->created_at?->translatedFormat(config('constant.date_format.date_time')) ?? 'N/A' }}
+                                    </td>
+                                </tr>
 
-                            {{-- UPDATED BY --}}
-                            <tr>
-                                <th>Updated By</th>
-                                <td>{{ $category->updater->name ?? '-' }}</td>
-                            </tr>
+                                {{-- UPDATED AT --}}
+                                <tr>
+                                    <th>Updated At</th>
+                                    <td>
+                                        {{ $category->updated_at?->translatedFormat(config('constant.date_format.date_time')) ?? 'N/A' }}
+                                    </td>
+                                </tr>
 
-                            {{-- CREATED AT --}}
-                            <tr>
-                                <th>Created At</th>
-                                <td>
-                                    {{ $category->created_at?->translatedFormat(config('constant.date_format.date_time')) ?? 'N/A' }}
-                                </td>
-                            </tr>
-
-                            {{-- UPDATED AT --}}
-                            <tr>
-                                <th>Updated At</th>
-                                <td>
-                                    {{ $category->updated_at?->translatedFormat(config('constant.date_format.date_time')) ?? 'N/A' }}
-                                </td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
