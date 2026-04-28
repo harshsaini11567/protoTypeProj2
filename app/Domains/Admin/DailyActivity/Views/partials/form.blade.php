@@ -3,7 +3,7 @@
     <div class="daily_activity_top mb-26px">
         <div class="total_time_box">
             <span class="total_title">Total</span>
-            <span class="total_time">7h 30m</span>
+            <span class="total_time">N/A</span>
         </div>
     </div>
 
@@ -110,33 +110,44 @@
                     @endforeach
                 </ul> --}}
 
-                <select class="form-control select2_category default_select outline_gray" name="category_id">
+                {{-- <select class="form-control select2_category default_select outline_gray" name="category_id">
                         <option value="">       
                             
                     Select Category
                 </option>
 
-                        @foreach($categories as $category)
+                    @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}">
+                            {{ $cat->name }}
+                        </option>
 
-                            <option value="{{ $category->id }}">
-                                {{ $category->name }}
-                            </option>
+                        @if($cat->children && $cat->children->count())
+                            @foreach($cat->children as $child)
+                                <option value="{{ $child->id }}">
+                                    {{ $child->name }}
+                                </option>
+                            @endforeach
+                        @endif
+                    @endforeach
+                </select> --}}
 
-                            @if($category->children && $category->children->count())
+                <select class="form-control select2_category add-category default_select outline_gray" name="category_id">
+                    <option value="">Select Category</option>
 
-                                @foreach($category->children as $child)
+                    @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}">
+                            {{ $cat->name }}
+                        </option>
 
-                                    <option value="{{ $child->id }}">
-                                        {{ $child->name }}
-                                    </option>
-
-                                @endforeach
-
-                            @endif
-
-                        @endforeach
-
-                    </select>
+                        @if($cat->children && $cat->children->count())
+                            @foreach($cat->children as $child)
+                                <option value="{{ $child->id }}">
+                                    {{ $child->name }}
+                                </option>
+                            @endforeach
+                        @endif
+                    @endforeach
+                </select>
 
             </div>
 
