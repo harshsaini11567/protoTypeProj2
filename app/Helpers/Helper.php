@@ -394,16 +394,6 @@ if (!function_exists('getInstaProfile')) {
 	}
 }
 
-// if (!function_exists('removeTrailingZeros')) {
-//     function removeTrailingZeros($value)
-//     {
-//         if ($value === null || $value === '') {
-//             return $value;
-//         }
-
-//         return rtrim(rtrim((string) $value, '0'), '.');
-//     }
-// }
 
 if (!function_exists('formatPrice')) {
 	function formatPrice($price, $currency = null)

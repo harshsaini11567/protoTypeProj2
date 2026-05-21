@@ -2689,17 +2689,7 @@ td .action-col>*:first-child:active{
 .modal-body .card-footer{
   width: 100%;
 }
-/* .modal .modal-body .table th{
-  color: #fff;
-  border-top: 1px solid var(--light-main-bg) !important;
-  padding-left: 0;
-  border-bottom: none !important;
-}
-.modal .modal-body .table td{
-  color: var(--burgundy-100);
-  border-top: 1px solid var(--light-main-bg) !important;
-  border-bottom: none !important;
-} */
+
 .show_daily_report{
   background-color: var(--light-main-bg);
   border-radius: 8px;

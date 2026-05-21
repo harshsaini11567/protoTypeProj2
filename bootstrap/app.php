@@ -14,16 +14,16 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function () {
             Route::middleware(['setLanguage'])->prefix('api')->name('api')->group(function () {
                 require base_path('app/Domains/Api/Auth/Routes/auth.php');
-                require base_path('app/Domains/Api/Common/Routes/common.php');
+                // require base_path('app/Domains/Api/Common/Routes/common.php');
                 // require base_path('app/Domains/Api/HostManagement/Routes/hostManagement.php');
             });
             
             Route::middleware(['auth:sanctum','setLanguage'])->prefix('api')->name('api')->group(function () {
                 require base_path('app/Domains/Api/Subscription/Routes/subcription.php');
-                require base_path('app/Domains/Api/Event/Routes/event.php');
-                require base_path('app/Domains/Api/Profile/Routes/profile.php');
-                require base_path('app/Domains/Api/Dashboard/Routes/dashboard.php');
-                require base_path('app/Domains/Api/HostManagement/Routes/hostManagement.php');
+                // require base_path('app/Domains/Api/Event/Routes/event.php');
+                // require base_path('app/Domains/Api/Profile/Routes/profile.php');
+                // require base_path('app/Domains/Api/Dashboard/Routes/dashboard.php');
+                // require base_path('app/Domains/Api/HostManagement/Routes/hostManagement.php');
             });
         },
     )

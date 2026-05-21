@@ -19,7 +19,6 @@ class DatabaseSeeder extends Seeder
             RoleUserTableSeeder::class,
             SettingSeeder::class,
             SubscriptionPlansTableSeeder::class,
-            CategorySeeder::class
         ]);
     }
 }

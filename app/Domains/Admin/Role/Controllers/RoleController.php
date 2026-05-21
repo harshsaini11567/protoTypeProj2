@@ -44,8 +44,9 @@ class RoleController extends Controller
                 ->select('id', 'name', 'title', 'module_key')
                 ->get();
 
-            // Group the retrieved permissions by the 'module_key' column.
-            $groupedPermissions = $permissions->groupBy('module_key')->toArray();
+                
+                // Group the retrieved permissions by the 'module_key' column.
+                $groupedPermissions = $permissions->groupBy('module_key')->toArray();
 
             $viewHTML = view('Role::create',compact('groupedPermissions'))->render();
             return response()->json(['success' => true, 'htmlView' => $viewHTML]);
@@ -59,6 +60,8 @@ class RoleController extends Controller
         abort_if(Gate::denies('role_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         DB::beginTransaction();
         try {
+
+        // printr($request->all());
             $input = $request->only('name');
 
             $role = Role::create($input);

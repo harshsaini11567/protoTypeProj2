@@ -227,7 +227,7 @@ class SubscriptionController extends APIController
             return $this->apiSuccess(['subscription' => $sub], 'Subscription added successfully', 200);
         } catch (\Throwable $th) {
             DB::rollBack();
-            dd($th);
+            // dd($th);
             return $this->apiError(trans('messages.error_message'));
         }
     }

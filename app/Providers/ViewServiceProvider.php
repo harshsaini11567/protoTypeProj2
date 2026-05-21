@@ -32,17 +32,17 @@ class ViewServiceProvider extends ServiceProvider
         View::addNamespace('Auth', base_path('app/Domains/Admin/Auth/Views'));
 
         View::addNamespace('Dashboard', base_path('app/Domains/Admin/Dashboard/Views'));
-        View::addNamespace('DailyActivity', base_path('app/Domains/Admin/DailyActivity/Views'));
-        View::addNamespace('Project', base_path('app/Domains/Admin/Project/Views'));
+        // View::addNamespace('DailyActivity', base_path('app/Domains/Admin/DailyActivity/Views'));
+        // View::addNamespace('Project', base_path('app/Domains/Admin/Project/Views'));
         View::addNamespace('Setting', base_path('app/Domains/Admin/Setting/Views'));
         View::addNamespace('Role', base_path('app/Domains/Admin/Role/Views'));
         View::addNamespace('User', base_path('app/Domains/Admin/User/Views'));
         View::addNamespace('SubscriptionPlan', base_path('app/Domains/Admin/SubscriptionPlan/Views'));
         View::addNamespace('Subscription', base_path('app/Domains/Admin/Subscription/Views'));
         View::addNamespace('Transaction', base_path('app/Domains/Admin/Transaction/Views'));
-        View::addNamespace('Category', base_path('app/Domains/Admin/Category/Views'));
-        View::addNamespace('VenueType', base_path('app/Domains/Admin/VenueType/Views'));
-        View::addNamespace('HostManagement', base_path('app/Domains/Admin/HostManagement/Views'));
-        View::addNamespace('MemberManagement', base_path('app/Domains/Admin/MemberManagement/Views'));
+        // View::addNamespace('Category', base_path('app/Domains/Admin/Category/Views'));
+        // View::addNamespace('VenueType', base_path('app/Domains/Admin/VenueType/Views'));
+        // View::addNamespace('HostManagement', base_path('app/Domains/Admin/HostManagement/Views'));
+        // View::addNamespace('MemberManagement', base_path('app/Domains/Admin/MemberManagement/Views'));
     }
 }

@@ -7,11 +7,11 @@
 @section('main-content')
 
 <div class="row">
-    @can('host_management_access')
+    {{-- @can('host_management_access') --}}
     <div class="col-xxl-3 col-sm-6">
         <div class="card widget-flat text-bg-primary">
             <div class="card-body">
-                <a class="dashboard-card" href="{{route('host-management.index')}}">
+                <a class="dashboard-card" href="javascript:void(0);">
                     <div class="float-end">
                         <i class="ri-user-star-fill widget-icon"></i>
                     </div>
@@ -21,12 +21,13 @@
             </div>
         </div>
     </div>
-    @endcan
-    @can('member_management_access')
+    {{-- @endcan --}}
+
+    {{-- @can('member_management_access') --}}
     <div class="col-xxl-3 col-sm-6">
         <div class="card widget-flat text-bg-primary">
             <div class="card-body">
-                <a class="dashboard-card" href="{{route('member-management.index')}}">
+                <a class="dashboard-card" href="javascript:void(0);">
                     <div class="float-end">
                         <i class="ri-group-fill widget-icon"></i>
                     </div>
@@ -36,14 +37,14 @@
             </div>
         </div>
     </div>
-    @endcan
+    {{-- @endcan --}}
    
     <!-- Active-Event-Count -->
-    @can('event_access')
+    {{-- @can('event_access') --}}
      <div class="col-xxl-3 col-sm-6">
         <div class="card widget-flat text-bg-primary">
             <div class="card-body">
-                <a class="dashboard-card" href="{{route('events.index',['status'=>'active_events'])}}">
+                <a class="dashboard-card" href="javascript:void(0);">
                     <div class="float-end">
                         <i class="ri-calendar-event-fill widget-icon"></i>
                     </div>
@@ -53,14 +54,14 @@
             </div>
         </div>
     </div>
-    @endcan
+    {{-- @endcan --}}
 
     <!-- Engagement (RSVP) -->
-     @can('member_management_access')
+     {{-- @can('member_management_access') --}}
      <div class="col-xxl-3 col-sm-6">
         <div class="card widget-flat text-bg-primary">
             <div class="card-body">
-                <a class="dashboard-card" href="{{route('member-management.rsvp-index')}}">
+                <a class="dashboard-card" href="javascript:void(0);">
                     <div class="float-end">
                         <i class="ri-hand-heart-fill widget-icon"></i>
                     </div>
@@ -70,7 +71,7 @@
             </div>
         </div>
     </div>
-    @endcan
+    {{-- @endcan --}}
 
     <!-- Retention (Frequent Member) -->
      <div class="col-xxl-3 col-sm-6">
